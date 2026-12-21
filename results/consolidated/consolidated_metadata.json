@@ -1,0 +1,10 @@
+{
+  "generated_at": "2026-12-21T20:08:03.541357+00:00",
+  "raw_dir": "/home/cimatec/william.vianna/env-spack/env-spack-mm-agent-benckmarks-ogbon/results/raw",
+  "valid_executions": 150,
+  "invalid_executions": 0,
+  "invalid_problems": [],
+  "clusters": [
+    "ogbon"
+  ]
+}

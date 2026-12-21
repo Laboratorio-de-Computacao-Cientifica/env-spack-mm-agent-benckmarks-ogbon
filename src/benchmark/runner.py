@@ -92,19 +92,24 @@ def run_single(
             return rec
 
     if backend == "gpu":
-        result = gpu_backend.run_gpu(a, b, dtype, dimension, device=gpu_device)
+        if n_gpus > 1:
+            avail_multi = gpu_backend.check_gpu_backend()
+            devices = list(range(min(n_gpus, avail_multi.device_count or 1)))
+            result = gpu_backend.run_gpu_multi(a, b, dtype, dimension, devices)
+        else:
+            result = gpu_backend.run_gpu(a, b, dtype, dimension, device=gpu_device)
     else:
-        result = cpu_backend.run_cpu(a, b, dtype, dimension)
+        result = cpu_backend.run_cpu(a, b, dtype, dimension, keep_result=validate)
 
-    # Validacao: recomputa a referencia com CPU (independente do backend usado)
+    # Validacao: compara o resultado EFETIVO do backend com a referencia NumPy
     val_dict: dict[str, Any] = {}
-    if validate:
+    if validate and result.result_matrix is not None:
         try:
-            ref = cpu_backend.multiply_cpu(a, b)
             if dimension <= max_validation_dim:
-                vr = validation.validate_full(ref, a, b, tolerance)
+                vr = validation.validate_full(result.result_matrix, a, b, tolerance)
             else:
-                vr = validation.validate_sampled(ref, a, b, tolerance=tolerance)
+                vr = validation.validate_sampled(result.result_matrix, a, b,
+                                                 tolerance=tolerance)
             val_dict = {
                 "validated": vr.validated,
                 "max_absolute_error": vr.max_absolute_error,
@@ -127,7 +132,7 @@ def run_single(
         "seed": seed,
         "cpus": int(os.environ["SLURM_CPUS_PER_TASK"]) if os.environ.get("SLURM_CPUS_PER_TASK", "").isdigit() else None,
         "gpus": n_gpus if backend == "gpu" else 0,
-        "gpu_devices": [result.device] if backend == "gpu" else [],
+        "gpu_devices": result.device.split(",") if backend == "gpu" else [],
         "memory_mb": em.memory_usage_mb(),
         "time_total_seconds": round(time.perf_counter() - t_total0, 6),
         "time_spark_seconds": None,

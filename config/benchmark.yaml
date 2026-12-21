@@ -14,9 +14,9 @@ profiles:
     gpus: 1
   gpu-n:
     enabled: true
-    gpus: 2
+    gpus: 3   # 3x Tesla V100-PCIE-32GB visiveis neste cluster
 
-dimensions: [512, 1024, 2048, 4096]
+dimensions: [512, 1024, 2048, 4096, 8192]
 
 execution:
   warmup_runs: 1

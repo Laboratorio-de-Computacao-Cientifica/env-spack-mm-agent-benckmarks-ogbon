@@ -128,6 +128,15 @@ def consolidate(raw_dir: str, out_dir: str) -> dict[str, Any]:
         list(stats_rows[0].keys()) if stats_rows else ["profile"],
     )
 
+    # Numero de GPUs por perfil, obtido dos registros (nao do nome do perfil:
+    # 'gpu-n' nao carrega o numero de dispositivos)
+    gpus_by_profile: dict[str, int] = {}
+    for rec in valid:
+        prof = rec.get("profile")
+        n = rec.get("gpus")
+        if prof and isinstance(n, int) and n > 0:
+            gpus_by_profile[prof] = max(gpus_by_profile.get(prof, 0), n)
+
     # Speedup / eficiencia por (dimension, dtype): cpu vs gpu-1 vs gpu-n
     by_dim: dict[tuple, dict[str, float]] = defaultdict(dict)
     for row in stats_rows:
@@ -140,7 +149,7 @@ def consolidate(raw_dir: str, out_dir: str) -> dict[str, Any]:
             if profile == "cpu":
                 continue
             sp = speedup(cpu_t, t) if cpu_t else None
-            n_gpus = 1 if profile == "gpu-1" else int(profile.split("-")[-1]) if profile.startswith("gpu-") else 0
+            n_gpus = gpus_by_profile.get(profile, 0)
             perf_rows.append({
                 "dimension": dimension, "dtype": dtype, "profile": profile,
                 "time_mean": t, "cpu_time_mean": cpu_t,

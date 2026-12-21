@@ -24,14 +24,20 @@ class ValidationResult:
 
 
 def validate_full(c, a, b, tolerance: float = 1e-3) -> ValidationResult:
-    """Compara c com a multiplicacao de referencia de NumPy."""
+    """Compara c com a multiplicacao de referencia de NumPy.
+
+    A aprovacao e RELATIVA: max_abs <= tolerance * escala, onde a escala e
+    a maior magnitude da referencia. Erro absoluto cresce com N e com a
+    magnitude de A*B (float32 em N=8192 tem erro absoluto ~5e-3 e relativo
+    ~1e-6, que e o criterio correto para a matriz densa).
+    """
     reference = np.matmul(a, b)
     diff = np.abs(c.astype(np.float64) - reference.astype(np.float64))
     max_abs = float(diff.max())
     total_abs = float(diff.sum())
     scale = float(np.abs(reference).max()) or 1.0
     max_rel = max_abs / scale
-    ok = max_abs <= tolerance
+    ok = max_rel <= tolerance
     return ValidationResult(
         validated=ok,
         max_absolute_error=max_abs,
@@ -49,6 +55,7 @@ def validate_sampled(c, a, b, tolerance: float = 1e-3, rows: int = 8,
 
     Recalcula apenas c[i, :] para linhas sorteadas, conforme a
     estrategia de validacao independente para dimensoes grandes.
+    A aprovacao e relativa a magnitude dos valores da referencia.
     """
     n = a.shape[0]
     rng = np.random.default_rng(seed)
@@ -56,7 +63,7 @@ def validate_sampled(c, a, b, tolerance: float = 1e-3, rows: int = 8,
     col_idx = np.sort(rng.choice(n, size=min(cols, n), replace=False))
     max_abs = 0.0
     total_abs = 0.0
-    count = 0
+    scale = 0.0
     for i in row_idx:
         # Recalcula a linha i usando apenas a matriz B inteira
         ref_row = np.matmul(a[i:i + 1, :], b).astype(np.float64)
@@ -64,10 +71,10 @@ def validate_sampled(c, a, b, tolerance: float = 1e-3, rows: int = 8,
         diff = np.abs(got_row - ref_row[:, col_idx])
         max_abs = max(max_abs, float(diff.max()))
         total_abs += float(diff.sum())
-        count += diff.size
-    scale = 1.0
+        scale = max(scale, float(np.abs(ref_row[:, col_idx]).max()))
+    scale = scale or 1.0
     max_rel = max_abs / scale
-    ok = max_abs <= tolerance
+    ok = max_rel <= tolerance
     return ValidationResult(
         validated=ok,
         max_absolute_error=max_abs,

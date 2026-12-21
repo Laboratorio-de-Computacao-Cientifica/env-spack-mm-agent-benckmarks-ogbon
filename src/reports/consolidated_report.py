@@ -11,6 +11,7 @@ def render_consolidated_report(
     perf_rows: list[dict],
     metadata: dict[str, Any],
     figures: list[str],
+    executions: list[dict] | None = None,
 ) -> str:
     lines: list[str] = []
     a = lines.append
@@ -70,6 +71,19 @@ def render_consolidated_report(
     a("")
 
     a("## 6. Limitacoes\n")
+    # Detecta se as execucoes ocorreram sob o Slurm (job_id presente)
+    execs = executions or []
+    sem_job = [e for e in execs if not e.get("job_id")]
+    nos = sorted({e.get("node") for e in execs if e.get("node")})
+    if execs and len(sem_job) == len(execs):
+        a(f"- **Execucao fora do Slurm**: nenhuma das {len(execs)} execucoes "
+          f"possui `job_id`; rodaram no no `{', '.join(nos)}`. O memorial (secao 8) "
+          f"exige Slurm para execucoes computacionalmente relevantes; estas "
+          f"medicoes sao indicativas e nao substituem um job em no de calculo.")
+    elif sem_job:
+        a(f"- {len(sem_job)} de {len(execs)} execucoes sem `job_id` (fora do Slurm).")
+    if nos:
+        a(f"- Nos das execucoes: {', '.join(nos)}.")
     a("- Resultados de um no compartilhado sao indicativos, nao janela controlada.")
     a("- Comparacoes entre clusters exigem identificacao de hardware/software.")
     a("- Onde nao houve backend GPU efetivo, nao ha resultados GPU.")
@@ -87,8 +101,9 @@ def _f(v: Any) -> str:
 
 
 def write_consolidated_report(infrastructure, stats_rows, perf_rows, metadata,
-                              figures, path) -> str:
+                              figures, path, executions=None) -> str:
     os.makedirs(os.path.dirname(path) or ".", exist_ok=True)
     with open(path, "w", encoding="utf-8") as fh:
-        fh.write(render_consolidated_report(infrastructure, stats_rows, perf_rows, metadata, figures))
+        fh.write(render_consolidated_report(infrastructure, stats_rows, perf_rows,
+                                            metadata, figures, executions))
     return path

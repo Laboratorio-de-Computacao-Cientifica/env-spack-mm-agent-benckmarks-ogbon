@@ -77,8 +77,8 @@ def cmd_run(args: argparse.Namespace) -> int:
 
     bench = _load_yaml("benchmark.yaml")
     dims = _select_dimensions(args.dimensions)
-    dtypes = bench.get("operation", {}).get("dtypes", ["float32"])
-    dtype = args.dtype or bench.get("operation", {}).get("default_dtype", dtypes[0])
+    dtype_list = bench.get("operation", {}).get("dtypes", ["float32"])
+    selected_dtypes = [args.dtype] if args.dtype else list(dtype_list)
     seed = int(bench.get("operation", {}).get("seed", 42))
     exec_cfg = bench.get("execution", {})
     warmup = int(exec_cfg.get("warmup_runs", 1))
@@ -101,14 +101,15 @@ def cmd_run(args: argparse.Namespace) -> int:
                          gpus_by_profile[args.profile]))
 
     for profile, n_gpus in profiles:
-        print(f"[run] perfil={profile} dimensoes={dims} dtype={dtype} "
-              f"gpus={n_gpus} warmup={warmup} reps={reps}")
-        results = runner.run_profile(
-            profile, dims, dtype, seed, warmup, reps, n_gpus,
-            validate, tol, max_val_dim,
-        )
-        ok = sum(1 for r in results if r.get("status") == "ok")
-        print(f"[run] concluido: {ok}/{len(results)} execucoes com status ok")
+        for dtype in selected_dtypes:
+            print(f"[run] perfil={profile} dimensoes={dims} dtype={dtype} "
+                  f"gpus={n_gpus} warmup={warmup} reps={reps}")
+            results = runner.run_profile(
+                profile, dims, dtype, seed, warmup, reps, n_gpus,
+                validate, tol, max_val_dim,
+            )
+            ok = sum(1 for r in results if r.get("status") == "ok")
+            print(f"[run] concluido: {ok}/{len(results)} execucoes com status ok")
     return 0
 
 
@@ -221,6 +222,7 @@ def cmd_report(args: argparse.Namespace) -> int:
     write_consolidated_report(
         infra, stats_rows, perf_rows, metadata, figs,
         os.path.join(PROJECT_ROOT, "reports", "consolidated", "consolidated_report.md"),
+        executions=executions,
     )
     print("[report] consolidado: reports/consolidated/consolidated_report.md")
     return 0

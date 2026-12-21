@@ -3,6 +3,7 @@ from __future__ import annotations
 
 import time
 from dataclasses import dataclass
+from typing import Optional
 
 import numpy as np
 
@@ -18,6 +19,7 @@ class MultiplicationResult:
     flops: float
     gflops: float
     device: str
+    result_matrix: Optional[np.ndarray] = None
 
 
 def multiply_cpu(a: np.ndarray, b: np.ndarray) -> np.ndarray:
@@ -25,7 +27,8 @@ def multiply_cpu(a: np.ndarray, b: np.ndarray) -> np.ndarray:
     return np.matmul(a, b)
 
 
-def run_cpu(a: np.ndarray, b: np.ndarray, dtype: str, dimension: int) -> MultiplicationResult:
+def run_cpu(a: np.ndarray, b: np.ndarray, dtype: str, dimension: int,
+            keep_result: bool = False) -> MultiplicationResult:
     """Executa e cronometra uma multiplicacao em CPU."""
     t0 = time.perf_counter()
     c = multiply_cpu(a, b)
@@ -43,4 +46,5 @@ def run_cpu(a: np.ndarray, b: np.ndarray, dtype: str, dimension: int) -> Multipl
         flops=flops,
         gflops=gflops,
         device="cpu",
+        result_matrix=c if keep_result else None,
     )
