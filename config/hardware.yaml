@@ -1,0 +1,32 @@
+# Fatos verificados no diagnostico de 2026-12-21 (reports/infrastructure/).
+# Nada aqui e presuncao de outro cluster: reexecute `python3 src/main.py diagnose`.
+cluster:
+  name: ogbon
+  login_node: login5
+  os: Red Hat Enterprise Linux 8.8
+  kernel: 4.18.0-477.27.1.el8_8.x86_64
+  arch: x86_64
+
+login_node:
+  cpu_model: Intel(R) Xeon(R) Gold 6240 CPU @ 2.60GHz
+  sockets: 2
+  cores_per_socket: 18
+  threads_per_core: 2
+  logical_cpus: 72
+  numa_nodes: 2
+  memory_gib: 376
+  gpus:
+    - model: Tesla V100-PCIE-32GB
+      memory_mib: 32768
+      driver: 560.35.03
+      compute_capability: "7.0"
+      count: 3
+
+compute_nodes:
+  cpus_total: 36
+  threads_per_core: 1
+  cores_per_socket: 18
+  sockets: 2
+  memory_real_mb: 376000
+  gres: null          # scontrol show nodes: Gres=(null) nos 43 nos
+  gpu_node_verified: false

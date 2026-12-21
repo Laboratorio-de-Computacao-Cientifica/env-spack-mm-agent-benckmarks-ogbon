@@ -1,0 +1,16 @@
+[build-system]
+requires = ["setuptools>=61.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "hpc-spark-matrix-benchmark"
+version = "0.1.0"
+description = "Benchmark reproduzivel de multiplicacao de matrizes densas em HPC com Spark e Slurm"
+requires-python = ">=3.9"
+dependencies = ["numpy>=1.24", "PyYAML>=6.0", "matplotlib>=3.7"]
+
+[tool.setuptools]
+package-dir = {"" = "src"}
+
+[tool.setuptools.packages.find]
+where = ["src"]

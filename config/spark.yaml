@@ -1,0 +1,14 @@
+# Apache Spark nao esta instalado no cluster (sem SPARK_HOME, sem spark-submit,
+# sem modulo Lmod, sem pyspark). A instalacao e feita em area do usuario via pip
+# no venv do projeto. Este arquivo e preenchido pelo `diagnose`/`validate-config`.
+spark:
+  install_mode: pip_venv
+  version: "3.5.3"
+  spark_home: null
+  java_home: null
+  mode: local            # local | standalone | slurm
+  driver_memory: null
+  executor_memory: null
+  executor_cores: null
+  parallelism: null
+  extra_conf: {}

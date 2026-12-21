@@ -1,0 +1,30 @@
+# Matriz experimental e parametros do benchmark (secao 7 do memorial).
+operation:
+  name: dense_matrix_multiplication
+  dtypes: ["float32", "float64"]
+  default_dtype: float32
+  seed: 42
+
+profiles:
+  cpu:
+    enabled: true
+    gpus: 0
+  gpu-1:
+    enabled: true
+    gpus: 1
+  gpu-n:
+    enabled: true
+    gpus: 2
+
+dimensions: [512, 1024, 2048, 4096]
+
+execution:
+  warmup_runs: 1
+  repetitions: 5
+  validate: true
+  validation_tolerance: 1.0e-03
+  max_validation_dim: 1024
+
+spark:
+  use_spark: true
+  partitions: 4

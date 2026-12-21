@@ -1,0 +1,634 @@
+{
+  "generated_at": "2026-12-21T19:29:52.124353+00:00",
+  "hardware": {
+    "hostname": "login5",
+    "os_release": "Red Hat Enterprise Linux 8.8 (Ootpa)",
+    "kernel": "4.18.0-477.27.1.el8_8.x86_64",
+    "arch": "x86_64",
+    "cpu_model": "Intel(R) Xeon(R) Gold 6240 CPU @ 2.60GHz",
+    "sockets": 2,
+    "cores_per_socket": 18,
+    "threads_per_core": 2,
+    "logical_cpus": 72,
+    "numa_nodes": 2,
+    "memory_mib": 385081,
+    "gpus": [
+      {
+        "index": 0,
+        "model": "Tesla V100-PCIE-32GB",
+        "memory_mib": 32768,
+        "driver": "560.35.03",
+        "compute_capability": "7.0",
+        "uuid": "GPU-07fca61e-77b9-094b-0dc5-b0c09aa02a27"
+      },
+      {
+        "index": 1,
+        "model": "Tesla V100-PCIE-32GB",
+        "memory_mib": 32768,
+        "driver": "560.35.03",
+        "compute_capability": "7.0",
+        "uuid": "GPU-a27fb709-4737-57b7-b2f5-78b43e5e506d"
+      },
+      {
+        "index": 2,
+        "model": "Tesla V100-PCIE-32GB",
+        "memory_mib": 32768,
+        "driver": "560.35.03",
+        "compute_capability": "7.0",
+        "uuid": "GPU-fc31eff9-25fc-e522-3621-2f50d9ca9e06"
+      }
+    ],
+    "storage": [
+      {
+        "filesystem": "devtmpfs",
+        "size": "188G",
+        "used": "0",
+        "avail": "188G",
+        "use_percent": "0%",
+        "mount": "/dev"
+      },
+      {
+        "filesystem": "tmpfs",
+        "size": "189G",
+        "used": "270M",
+        "avail": "188G",
+        "use_percent": "1%",
+        "mount": "/dev/shm"
+      },
+      {
+        "filesystem": "tmpfs",
+        "size": "189G",
+        "used": "1.4G",
+        "avail": "187G",
+        "use_percent": "1%",
+        "mount": "/run"
+      },
+      {
+        "filesystem": "tmpfs",
+        "size": "189G",
+        "used": "0",
+        "avail": "189G",
+        "use_percent": "0%",
+        "mount": "/sys/fs/cgroup"
+      },
+      {
+        "filesystem": "/dev/dm-0",
+        "size": "893G",
+        "used": "24G",
+        "avail": "870G",
+        "use_percent": "3%",
+        "mount": "/"
+      },
+      {
+        "filesystem": "/dev/md125",
+        "size": "1016M",
+        "used": "361M",
+        "avail": "656M",
+        "use_percent": "36%",
+        "mount": "/boot"
+      },
+      {
+        "filesystem": "/dev/md127",
+        "size": "256M",
+        "used": "8.0K",
+        "avail": "256M",
+        "use_percent": "1%",
+        "mount": "/boot/efi"
+      },
+      {
+        "filesystem": "tmpfs",
+        "size": "38G",
+        "used": "16K",
+        "avail": "38G",
+        "use_percent": "1%",
+        "mount": "/run/user/42"
+      },
+      {
+        "filesystem": "10.20.200.11:/export/opt-fast",
+        "size": "3.0T",
+        "used": "622M",
+        "avail": "2.9T",
+        "use_percent": "1%",
+        "mount": "/opt/fast"
+      },
+      {
+        "filesystem": "10.20.200.11:/export/home-cimatec",
+        "size": "120T",
+        "used": "71T",
+        "avail": "44T",
+        "use_percent": "62%",
+        "mount": "/home/cimatec"
+      },
+      {
+        "filesystem": "10.20.200.11:/export/opt-share",
+        "size": "50T",
+        "used": "27T",
+        "avail": "22T",
+        "use_percent": "56%",
+        "mount": "/opt/share"
+      },
+      {
+        "filesystem": "10.20.200.11:/export/home-petro",
+        "size": "120T",
+        "used": "49T",
+        "avail": "65T",
+        "use_percent": "44%",
+        "mount": "/home/petrobr"
+      },
+      {
+        "filesystem": "10.20.1.102@o2ib:10.20.1.103@o2ib:/cls01063/petrobr",
+        "size": "1009T",
+        "used": "714T",
+        "avail": "285T",
+        "use_percent": "72%",
+        "mount": "/petrobr"
+      },
+      {
+        "filesystem": "10.20.1.102@o2ib:10.20.1.103@o2ib:/cls01063/scratch",
+        "size": "1009T",
+        "used": "714T",
+        "avail": "285T",
+        "use_percent": "72%",
+        "mount": "/scratch"
+      },
+      {
+        "filesystem": "10.20.1.102@o2ib:10.20.1.103@o2ib:/cls01063/parceirosbr",
+        "size": "1009T",
+        "used": "714T",
+        "avail": "285T",
+        "use_percent": "72%",
+        "mount": "/parceirosbr"
+      },
+      {
+        "filesystem": "10.20.1.102@o2ib:10.20.1.103@o2ib:/cls01063/public",
+        "size": "1009T",
+        "used": "714T",
+        "avail": "285T",
+        "use_percent": "72%",
+        "mount": "/public"
+      },
+      {
+        "filesystem": "tmpfs",
+        "size": "38G",
+        "used": "0",
+        "avail": "38G",
+        "use_percent": "0%",
+        "mount": "/run/user/9726"
+      },
+      {
+        "filesystem": "tmpfs",
+        "size": "38G",
+        "used": "0",
+        "avail": "38G",
+        "use_percent": "0%",
+        "mount": "/run/user/9627"
+      },
+      {
+        "filesystem": "tmpfs",
+        "size": "38G",
+        "used": "0",
+        "avail": "38G",
+        "use_percent": "0%",
+        "mount": "/run/user/9667"
+      },
+      {
+        "filesystem": "tmpfs",
+        "size": "38G",
+        "used": "24K",
+        "avail": "38G",
+        "use_percent": "1%",
+        "mount": "/run/user/9664"
+      },
+      {
+        "filesystem": "tmpfs",
+        "size": "38G",
+        "used": "0",
+        "avail": "38G",
+        "use_percent": "0%",
+        "mount": "/run/user/9631"
+      },
+      {
+        "filesystem": "tmpfs",
+        "size": "38G",
+        "used": "0",
+        "avail": "38G",
+        "use_percent": "0%",
+        "mount": "/run/user/9743"
+      },
+      {
+        "filesystem": "tmpfs",
+        "size": "38G",
+        "used": "4.0K",
+        "avail": "38G",
+        "use_percent": "1%",
+        "mount": "/run/user/9715"
+      },
+      {
+        "filesystem": "tmpfs",
+        "size": "38G",
+        "used": "4.0K",
+        "avail": "38G",
+        "use_percent": "1%",
+        "mount": "/run/user/9727"
+      },
+      {
+        "filesystem": "tmpfs",
+        "size": "38G",
+        "used": "0",
+        "avail": "38G",
+        "use_percent": "0%",
+        "mount": "/run/user/9537"
+      },
+      {
+        "filesystem": "tmpfs",
+        "size": "38G",
+        "used": "4.0K",
+        "avail": "38G",
+        "use_percent": "1%",
+        "mount": "/run/user/9766"
+      },
+      {
+        "filesystem": "tmpfs",
+        "size": "38G",
+        "used": "4.0K",
+        "avail": "38G",
+        "use_percent": "1%",
+        "mount": "/run/user/9763"
+      },
+      {
+        "filesystem": "tmpfs",
+        "size": "38G",
+        "used": "4.0K",
+        "avail": "38G",
+        "use_percent": "1%",
+        "mount": "/run/user/9525"
+      }
+    ],
+    "slurm_cpus": null,
+    "slurm_memory_mb": null
+  },
+  "software": {
+    "python_version": "3.11.15",
+    "python_path": "/home/cimatec/william.vianna/hpc-benchmark-venv/bin/python3",
+    "numpy_version": "2.4.6",
+    "java_version": "1.8.0_392",
+    "java_home": "/usr/lib/jvm/java-1.8.0-openjdk-1.8.0.392.b08-4.el8.x86_64/jre",
+    "spark_version": "3.5.3",
+    "spark_home": null,
+    "spark_submit": "/home/cimatec/william.vianna/hpc-benchmark-venv/bin/spark-submit",
+    "pyspark_version": "3.5.3",
+    "cuda_version": "12.6",
+    "nvcc_version": null,
+    "nvidia_driver": "560.35.03",
+    "gcc_version": "8.5.0",
+    "openmpi_version": null,
+    "modules_system": null,
+    "module_list": [
+      "python/3.11.15"
+    ],
+    "spack": null
+  },
+  "slurm": {
+    "available": true,
+    "version": "23.11.1-BullSequana.1.1",
+    "cluster": "ogbon",
+    "gres_types": "gpu",
+    "select_type": "select/cons_tres",
+    "partitions": [
+      {
+        "name": "gputestc",
+        "avail": "up",
+        "timelimit": "infinite",
+        "nodes": 2,
+        "cpus_per_node": 36,
+        "memory_per_node_mb": 376000,
+        "gres": null
+      },
+      {
+        "name": "gpulongc",
+        "avail": "up",
+        "timelimit": "infinite",
+        "nodes": 24,
+        "cpus_per_node": 36,
+        "memory_per_node_mb": 376000,
+        "gres": null
+      },
+      {
+        "name": "cpulongc",
+        "avail": "up",
+        "timelimit": "infinite",
+        "nodes": 9,
+        "cpus_per_node": 36,
+        "memory_per_node_mb": 376000,
+        "gres": null
+      }
+    ],
+    "nodes": [
+      {
+        "name": "c171",
+        "state": "IDLE",
+        "cpus": 36,
+        "memory_mb": 376000,
+        "gres": null
+      },
+      {
+        "name": "c174",
+        "state": "IDLE",
+        "cpus": 36,
+        "memory_mb": 376000,
+        "gres": null
+      },
+      {
+        "name": "c177",
+        "state": "ALLOCATED",
+        "cpus": 36,
+        "memory_mb": 376000,
+        "gres": null
+      },
+      {
+        "name": "c183",
+        "state": "ALLOCATED",
+        "cpus": 36,
+        "memory_mb": 376000,
+        "gres": null
+      },
+      {
+        "name": "c186",
+        "state": "ALLOCATED",
+        "cpus": 36,
+        "memory_mb": 376000,
+        "gres": null
+      },
+      {
+        "name": "c189",
+        "state": "IDLE",
+        "cpus": 36,
+        "memory_mb": 376000,
+        "gres": null
+      },
+      {
+        "name": "c192",
+        "state": "IDLE",
+        "cpus": 36,
+        "memory_mb": 376000,
+        "gres": null
+      },
+      {
+        "name": "c195",
+        "state": "IDLE",
+        "cpus": 36,
+        "memory_mb": 376000,
+        "gres": null
+      },
+      {
+        "name": "c198",
+        "state": "IDLE",
+        "cpus": 36,
+        "memory_mb": 376000,
+        "gres": null
+      },
+      {
+        "name": "c201",
+        "state": "IDLE",
+        "cpus": 36,
+        "memory_mb": 376000,
+        "gres": null
+      },
+      {
+        "name": "c216",
+        "state": "IDLE",
+        "cpus": 36,
+        "memory_mb": 376000,
+        "gres": null
+      },
+      {
+        "name": "c219",
+        "state": "IDLE",
+        "cpus": 36,
+        "memory_mb": 376000,
+        "gres": null
+      },
+      {
+        "name": "c222",
+        "state": "ALLOCATED+RESERVED",
+        "cpus": 36,
+        "memory_mb": 376000,
+        "gres": null
+      },
+      {
+        "name": "c225",
+        "state": "IDLE",
+        "cpus": 36,
+        "memory_mb": 376000,
+        "gres": null
+      },
+      {
+        "name": "c231",
+        "state": "ALLOCATED",
+        "cpus": 36,
+        "memory_mb": 376000,
+        "gres": null
+      },
+      {
+        "name": "c234",
+        "state": "ALLOCATED",
+        "cpus": 36,
+        "memory_mb": 376000,
+        "gres": null
+      },
+      {
+        "name": "c237",
+        "state": "ALLOCATED",
+        "cpus": 36,
+        "memory_mb": 376000,
+        "gres": null
+      },
+      {
+        "name": "c240",
+        "state": "ALLOCATED",
+        "cpus": 36,
+        "memory_mb": 376000,
+        "gres": null
+      },
+      {
+        "name": "c243",
+        "state": "ALLOCATED",
+        "cpus": 36,
+        "memory_mb": 376000,
+        "gres": null
+      },
+      {
+        "name": "c246",
+        "state": "ALLOCATED",
+        "cpus": 36,
+        "memory_mb": 376000,
+        "gres": null
+      },
+      {
+        "name": "c249",
+        "state": "ALLOCATED",
+        "cpus": 36,
+        "memory_mb": 376000,
+        "gres": null
+      },
+      {
+        "name": "c255",
+        "state": "ALLOCATED",
+        "cpus": 36,
+        "memory_mb": 376000,
+        "gres": null
+      },
+      {
+        "name": "c256",
+        "state": "ALLOCATED",
+        "cpus": 36,
+        "memory_mb": 376000,
+        "gres": null
+      },
+      {
+        "name": "c257",
+        "state": "ALLOCATED",
+        "cpus": 36,
+        "memory_mb": 376000,
+        "gres": null
+      },
+      {
+        "name": "c258",
+        "state": "ALLOCATED",
+        "cpus": 36,
+        "memory_mb": 376000,
+        "gres": null
+      },
+      {
+        "name": "c259",
+        "state": "ALLOCATED",
+        "cpus": 36,
+        "memory_mb": 376000,
+        "gres": null
+      },
+      {
+        "name": "c260",
+        "state": "ALLOCATED",
+        "cpus": 36,
+        "memory_mb": 376000,
+        "gres": null
+      },
+      {
+        "name": "c261",
+        "state": "ALLOCATED",
+        "cpus": 36,
+        "memory_mb": 376000,
+        "gres": null
+      },
+      {
+        "name": "c262",
+        "state": "ALLOCATED",
+        "cpus": 36,
+        "memory_mb": 376000,
+        "gres": null
+      },
+      {
+        "name": "c263",
+        "state": "ALLOCATED",
+        "cpus": 36,
+        "memory_mb": 376000,
+        "gres": null
+      },
+      {
+        "name": "c264",
+        "state": "ALLOCATED",
+        "cpus": 36,
+        "memory_mb": 376000,
+        "gres": null
+      },
+      {
+        "name": "c267",
+        "state": "IDLE+COMPLETING",
+        "cpus": 36,
+        "memory_mb": 376000,
+        "gres": null
+      },
+      {
+        "name": "c270",
+        "state": "IDLE",
+        "cpus": 36,
+        "memory_mb": 376000,
+        "gres": null
+      },
+      {
+        "name": "c273",
+        "state": "ALLOCATED",
+        "cpus": 36,
+        "memory_mb": 376000,
+        "gres": null
+      },
+      {
+        "name": "c279",
+        "state": "IDLE",
+        "cpus": 36,
+        "memory_mb": 376000,
+        "gres": null
+      },
+      {
+        "name": "login1",
+        "state": "DOWN+NOT_RESPONDING",
+        "cpus": 72,
+        "memory_mb": 376000,
+        "gres": null
+      },
+      {
+        "name": "login2",
+        "state": "DOWN+NOT_RESPONDING",
+        "cpus": 72,
+        "memory_mb": 376000,
+        "gres": null
+      },
+      {
+        "name": "login3",
+        "state": "DOWN+NOT_RESPONDING",
+        "cpus": 72,
+        "memory_mb": 376000,
+        "gres": null
+      },
+      {
+        "name": "login4",
+        "state": "DOWN+NOT_RESPONDING",
+        "cpus": 72,
+        "memory_mb": 376000,
+        "gres": null
+      },
+      {
+        "name": "login5",
+        "state": "DOWN+NOT_RESPONDING",
+        "cpus": 72,
+        "memory_mb": 376000,
+        "gres": null
+      },
+      {
+        "name": "login6",
+        "state": "DOWN+NOT_RESPONDING",
+        "cpus": 72,
+        "memory_mb": 376000,
+        "gres": null
+      },
+      {
+        "name": "login7",
+        "state": "DOWN+NOT_RESPONDING",
+        "cpus": 72,
+        "memory_mb": 376000,
+        "gres": null
+      },
+      {
+        "name": "login8",
+        "state": "DOWN+NOT_RESPONDING",
+        "cpus": 72,
+        "memory_mb": 376000,
+        "gres": null
+      }
+    ],
+    "nodes_with_gpu": [],
+    "job_id": null,
+    "job_partition": null,
+    "job_node": null
+  }
+}

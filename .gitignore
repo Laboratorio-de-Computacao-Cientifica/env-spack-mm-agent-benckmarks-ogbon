@@ -53,3 +53,42 @@ spack-build-*/
 *.tmp
 *.bak
 *.orig
+
+# --- Benchmark HPC (docs/memorial-benchmarks.md, seção 19) ---
+# Ferramental Python
+*.egg-info/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+
+# Ambientes locais
+env/
+.env
+.env.*
+!.env.example
+
+# Spark
+spark-warehouse/
+metastore_db/
+derby.log/
+artifacts/
+
+# Logs e jobs Slurm
+*.pid
+slurm-*.out
+slurm-*.err
+
+# Dados experimentais volumosos e matrizes binárias
+results/raw/*
+results/logs/*
+*.npy
+*.npz
+*.bin
+
+# Preserva a estrutura dos diretórios de resultados e relatórios
+!results/raw/.gitkeep
+!results/logs/.gitkeep
+!results/processed/
+!results/consolidated/
+!reports/
+!config/

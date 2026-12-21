@@ -1,0 +1,13 @@
+# Caminhos e parametros dos relatorios e graficos.
+report:
+  infrastructure_dir: reports/infrastructure
+  individual_dir: reports/individual
+  consolidated_dir: reports/consolidated
+  figures_dir: reports/figures
+  results_raw_dir: results/raw
+  results_processed_dir: results/processed
+  results_consolidated_dir: results/consolidated
+  results_logs_dir: results/logs
+  figure_format: png
+  figure_dpi: 150
+  statistics: [mean, median, stdev, min, max, cv]
